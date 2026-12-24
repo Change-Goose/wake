@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="{{LANG}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{t:2}}</title>
+<meta name="description" content="{{t:2}}">
+<link rel="icon" type="image/png" href="/icon.png">
+<link rel="stylesheet" href="/static/retro.css">
+<script src="/api/lang.js" defer></script>
+<script src="/static/support.js" defer></script>
+<script src="/static/common.js" defer></script>
+<script src="/static/scan.js" defer></script>
+<script src="/static/flowui.js" defer></script>
+<script src="/static/namecheck.js" defer></script>
+<script src="/static/login.js" defer></script>
+<script src="/static/import.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/ui/gov.html"><img src="/icon.png" alt=""><b>{{t:1}}</b></a>
+</header>
+<main class="center">
+  <h1>{{t:100}}</h1>
+  <p id="siteInfo" class="site hidden"></p>
+  <p>{{t:101}}</p>
+  <form id="userForm" class="card">
+    <label for="username">{{t:102}}</label>
+    <input id="username" name="username" type="text" maxlength="32" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+    <p id="nameHint" role="status" aria-live="polite"></p>
+    <button class="btn" type="submit" disabled>{{t:103}}</button>
+  </form>
+  <p><input id="importName" type="text" maxlength="32" placeholder="Neuer Name beim Import (optional)" aria-label="Neuer Name beim Import"><button id="importBtn" class="btn small" type="button">Konto importieren</button><input id="importFile" type="file" accept=".json" hidden></p>
+  <div id="flow"></div>
+  <p id="msg" class="msg" role="status" aria-live="polite"></p>
+</main>
+<footer class="foot"><a href="/news.rss">RSS-Updates</a> · <a href="/ui/gov.html">{{t:3}}</a> · <a href="https://github.com/Change-Goose/wake" rel="noopener">GitHub</a></footer>
+</body>
+</html>

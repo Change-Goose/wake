@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="{{LANG}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{t:300}} – {{t:1}}</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="/icon.png">
+<link rel="stylesheet" href="/static/retro.css">
+<link rel="stylesheet" href="/static/v6.css">
+<script src="/api/lang.js" defer></script>
+<script src="/static/common.js" defer></script>
+<script src="/static/auth.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/ui/gov.html"><img src="/icon.png" alt=""><b>{{t:1}}</b></a>
+  <div class="who"><span id="who"></span><button id="logout" class="btn small" type="button">{{t:4}}</button></div>
+</header>
+<main>
+  <div id="warn" class="warn hidden" role="alert">{{t:202}}</div>
+  <h1 class="pagetitle">{{t:300}}</h1>
+  <p id="intro" class="dim"></p>
+  <div id="sections"></div>
+</main>
+<nav class="bottombar">
+  <a href="/ui/account.html"><img src="/icons/menu_account.png" alt=""><span>{{t:200}}</span></a>
+  <a href="/ui/auth.html" class="active" aria-current="page"><img src="/icons/menu_auth.png" alt=""><span>{{t:300}}</span></a>
+  <a href="/ui/personal.html"><img src="/icons/menu_personal.png" alt=""><span>{{t:700}}</span></a>
+</nav>
+</body>
+</html>
