@@ -58,6 +58,7 @@ wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/stats.p
 wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/v11.py
 wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/wake.py
 wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/configurate.py
+wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/language_v8.py
 
 echo "that was now all Python Files"
 echo "i spend 35 minutes to write the wget command a lot times and it was only the beginning!"
