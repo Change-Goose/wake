@@ -21,14 +21,14 @@ sudo apt install python3-cryptography -y
 echo "do someone read this?"
 echo "Now we create folders!"
 
-mkdir /.wake
+sudo mkdir -p /.wake
 cd /.wake
-mkdir ./ui
-mkdir ./tools
-mkdir ./static
-mkdir ./icons
-mkdir ./changelogs
-mkdir ./captcha
+sudo mkdir -p ./ui
+sudo mkdir -p ./tools
+sudo mkdir -p ./static
+sudo mkdir -p ./icons
+sudo mkdir -p ./changelogs
+sudo mkdir -p ./captcha
 
 echo "Now we install the Files"
 echo "This .sh code is written by Human and is longer tha the Epstein Files"
