@@ -129,9 +129,9 @@ echo "but i do not wanna,for noe,maybe soon!"
 
 cd ..
 
-sudo wget -O /etc/systemd/system/wake.services https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/wake.services
+sudo wget -O /etc/systemd/system/wake.service https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/wake.service
 sudo systemctl daemon-reload
-sudo systemctl restart wake.services
+sudo systemctl restart wake.service
 
 python3 language_seed.py
 python3 language_v6.py
@@ -145,7 +145,7 @@ python3 encrypt_existing.py
 python3 configurate.py
 
 sudo systemctl daemon-reload
-sudo systemctl restart wake.services
+sudo systemctl restart wake.service
 
 echo "Congratiolations"
 echo "You have install a Wake Server"
