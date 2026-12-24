@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="{{LANG}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{t:2}}</title>
+<meta name="description" content="{{t:2}}">
+<link rel="icon" type="image/png" href="/icon.png">
+<link rel="stylesheet" href="/static/retro.css">
+<script src="/api/lang.js" defer></script>
+<script src="/static/support.js" defer></script>
+<script src="/static/common.js" defer></script>
+<script src="/static/scan.js" defer></script>
+<script src="/static/flowui.js" defer></script>
+<script src="/static/login.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/ui/gov.html"><img src="/icon.png" alt=""><b>{{t:1}}</b></a>
+</header>
+<main class="center">
+  <h1>{{t:100}}</h1>
+  <p id="siteInfo" class="site hidden"></p>
+  <p><b>{{t:800}}</b></p>
+  <form id="userForm" class="card">
+    <label for="username">{{t:102}}</label>
+    <input id="username" name="username" type="text" maxlength="32" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+    <button class="btn" type="submit">{{t:810}}</button>
+  </form>
+  <p><button class="btn small" type="button" disabled><span style="color:#ff2b2b;font-weight:bold" aria-hidden="true">✖</span> {{t:811}}</button></p>
+  {{ALT}}
+  <div id="flow"></div>
+  <p id="msg" class="msg" role="status" aria-live="polite"></p>
+</main>
+<footer class="foot"><a href="/news.rss">RSS-Updates</a> · <a href="/ui/gov.html">{{t:3}}</a> · <a href="https://github.com/Change-Goose/wake" rel="noopener">GitHub</a></footer>
+</body>
+</html>
