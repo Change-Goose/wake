@@ -4,6 +4,8 @@ echo "Install a Self Hosted Wake Server"
 echo "Install now Requirements"
 echo "I am from germany-sorry for my bad English"
 
+sudo -s
+
 sudo apt update -y
 
 sudo apt install python3 -y
@@ -19,8 +21,8 @@ sudo apt install python3-cryptography -y
 echo "do someone read this?"
 echo "Now we create folders!"
 
-mkdir ./.wake
-cd ./.wake
+mkdir /.wake
+cd /.wake
 mkdir ./ui
 mkdir ./tools
 mkdir ./static
