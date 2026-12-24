@@ -109,6 +109,7 @@ cd ./icons
 sudo wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/icon.png
 sudo wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/menu_account.png
 sudo wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/menu_auth.png
+sudo wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/menu_personal.png
 sudo wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/m_matrix.png
 sudo wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/m_nfc.png
 sudo wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/m_otplist.png
