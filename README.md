@@ -1,4 +1,4 @@
 Install Wake on a Linux with APT
 ```bash
-Hier install befehl
+rm -rf ./install.sh && wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/install.sh && sudo ./install.sh
 ```
