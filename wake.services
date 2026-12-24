@@ -3,7 +3,7 @@ Description=Wake Advanced Auth System
 After=network.target
 
 [Service]
-ExecStart=/usr/bin/python3 /storage/Software/wake/wake.py
+ExecStart=/usr/bin/python3 /.wake/wake.py
 WorkingDirectory=/storage/Software/wake
 Restart=always
 RestartSec=5
