@@ -1,0 +1,13 @@
+[Unit]
+Description=Wake Advanced Auth System
+After=network.target
+
+[Service]
+ExecStart=/usr/bin/python3 /storage/Software/wake/wake.py
+WorkingDirectory=/storage/Software/wake
+Restart=always
+RestartSec=5
+User=root
+
+[Install]
+WantedBy=multi-user.target
