@@ -4,8 +4,6 @@ echo "Install a Self Hosted Wake Server"
 echo "Install now Requirements"
 echo "I am from germany-sorry for my bad English"
 
-sudo -s
-
 sudo apt update -y
 
 sudo apt install python3 -y
@@ -33,103 +31,103 @@ sudo mkdir -p ./captcha
 echo "Now we install the Files"
 echo "This .sh code is written by Human and is longer tha the Epstein Files"
 
-wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/version.txt
+sudo wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/version.txt
 
 echo "that was for Updates relevant"
 
-wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/authmethods.py
-wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/db.py
-wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/extras.py
-wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/language_seed.py
-wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/language_v6.py
-wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/migrate_v8.py
-wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/support.py
-wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/wakecrypt.py
-wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/autocert.py
-wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/dump.py
-wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/guard.py
-wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/language_v2.py
-wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/language_v7.py
-wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/news.py
-wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/update.py
-wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/check_texts.py
-wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/encrypt_existing.py
-wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/language_v5.py
-wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/matrix_out.py
-wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/stats.py
-wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/v11.py
-wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/wake.py
-wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/configurate.py
-wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/language_v8.py
+sudo wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/authmethods.py
+sudo wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/db.py
+sudo wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/extras.py
+sudo wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/language_seed.py
+sudo wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/language_v6.py
+sudo wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/migrate_v8.py
+sudo wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/support.py
+sudo wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/wakecrypt.py
+sudo wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/autocert.py
+sudo wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/dump.py
+sudo wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/guard.py
+sudo wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/language_v2.py
+sudo wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/language_v7.py
+sudo wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/news.py
+sudo wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/update.py
+sudo wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/check_texts.py
+sudo wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/encrypt_existing.py
+sudo wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/language_v5.py
+sudo wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/matrix_out.py
+sudo wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/stats.py
+sudo wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/v11.py
+sudo wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/wake.py
+sudo wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/configurate.py
+sudo wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/language_v8.py
 
 echo "that was now all Python Files"
-echo "i spend 35 minutes to write the wget command a lot times and it was only the beginning!"
+echo "i spend 35 minutes to write the sudo wget command a lot times and it was only the beginning!"
 echo "now we get the .js and .css files"
 
 cd ./static
 
-wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/v11.js
-wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/common.js
-wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/account.js
-wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/bell.js
-wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/import.js
-wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/auth.js
-wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/flowui.js
-wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/v6.css
-wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/support.js
-wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/personal.js
+sudo wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/v11.js
+sudo wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/common.js
+sudo wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/account.js
+sudo wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/bell.js
+sudo wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/import.js
+sudo wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/auth.js
+sudo wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/flowui.js
+sudo wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/v6.css
+sudo wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/support.js
+sudo wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/personal.js
 echo "you do not wanna see me write this code"
-wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/v7.css
-wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/login.js
-wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/namecheck.js
-wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/scan.js
-wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/retro.css
-wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/jsQR.js
+sudo wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/v7.css
+sudo wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/login.js
+sudo wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/namecheck.js
+sudo wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/scan.js
+sudo wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/retro.css
+sudo wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/jsQR.js
 
 echo "and i not wanne that you see me wirte this code"
 echo "now the .html files"
 
 cd ..
 
-wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/index.html
+sudo wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/index.html
 
 cd ./ui
 
-wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/gov.html
-wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/personal.html
-wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/auth.html
-wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/account.html
+sudo wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/gov.html
+sudo wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/personal.html
+sudo wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/auth.html
+sudo wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/account.html
 
 cd ..
-wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/icon.png
+sudo wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/icon.png
 
 cd ./tools
-wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/check_texts.py
+sudo wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/check_texts.py
 
 cd ..
 cd ./icons
-wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/icon.png
-wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/menu_account.png
-wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/menu_auth.png
-wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/m_matrix.png
-wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/m_nfc.png
-wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/m_otplist.png
+sudo wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/icon.png
+sudo wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/menu_account.png
+sudo wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/menu_auth.png
+sudo wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/m_matrix.png
+sudo wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/m_nfc.png
+sudo wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/m_otplist.png
 echo "yeah i have install a python and pngs even if i say last time i download now html"
-wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/m_pasqr.png
-wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/m_passkey.png
-wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/m_password.png
-wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/m_qrlist.png
-wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/m_rss.png
-wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/m_totp.png
-wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/m_usb.png
-wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/site.png
+sudo wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/m_pasqr.png
+sudo wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/m_passkey.png
+sudo wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/m_password.png
+sudo wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/m_qrlist.png
+sudo wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/m_rss.png
+sudo wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/m_totp.png
+sudo wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/m_usb.png
+sudo wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/site.png
 
-echo "official i must wget the changelogs now too!"
+echo "official i must sudo wget the changelogs now too!"
 echo "but i do not wanna,for noe,maybe soon!"
 
 cd ..
 
-sudo wget -O /etc/systemd/system/wake.service https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/wake.service
+sudo sudo wget -O /etc/systemd/system/wake.service https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/wake.service
 sudo systemctl daemon-reload
 sudo systemctl restart wake.service
 
