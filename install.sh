@@ -31,6 +31,10 @@ mkdir ./captcha
 echo "Now we install the Files"
 echo "This .sh code is written by Human and is longer tha the Epstein Files"
 
+wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/version.txt
+
+echo "that was for Updates relevant"
+
 wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/authmethods.py
 wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/db.py
 wget https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/extras.py
