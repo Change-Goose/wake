@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Wake aktualisieren: python3 update.py  (lädt den Release-Tag v<version.txt>, vorher Backup)"""
-import io, os, tarfile, time, urllib.request
+"""Wake aktualisieren: gleicht version.txt mit GitHub ab. Fehlt sie lokal oder auf GitHub, passiert nichts."""
+import os, tarfile, time, urllib.error, urllib.parse, urllib.request
 BASE = os.path.dirname(os.path.abspath(__file__))
-REPO = "Change-Goose/wake"
+URL = "https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/"
+KEEP = ("config.json", "gov_config.json", "version.txt")
 
-def get(url):
-    with urllib.request.urlopen(url, timeout=30) as r: return r.read()
+def get(name):  # alles liegt flach in main
+    with urllib.request.urlopen(URL + urllib.parse.quote(os.path.basename(name)), timeout=30) as r: return r.read()
 
 def num(v): return tuple(int(x) for x in v.strip().lstrip("v").split("."))
 
@@ -18,17 +19,18 @@ def backup():
 
 def run():
     local = os.path.join(BASE, "version.txt")
-    with open(local) as f: have = f.read()
-    new = get(f"https://raw.githubusercontent.com/{REPO}/main/version.txt").decode().strip()
-    if num(new) <= num(have): return False
+    if not os.path.exists(local): return False
+    try: new = get("version.txt").decode().strip()
+    except urllib.error.HTTPError as e:
+        if e.code == 404: return False
+        raise
+    with open(local) as f:
+        if num(new) <= num(f.read()): return False
     files = {}
-    with tarfile.open(fileobj=io.BytesIO(get(f"https://github.com/{REPO}/archive/refs/tags/v{new}.tar.gz"))) as t:
-        for m in t.getmembers():
-            rel = m.name.partition("/")[2]
-            if m.isfile() and rel and ".." not in rel.split("/") and rel not in ("config.json", "gov_config.json", "version.txt") and not rel.endswith(".db"):
-                files[rel] = t.extractfile(m).read()
-    for rel, data in files.items():
-        if rel.endswith(".py"): compile(data, rel, "exec")  # kaputter Stand: gar nichts ändern
+    for rel in get("files.txt").decode().split():
+        if rel.startswith("/") or ".." in rel.split("/") or rel in KEEP or rel.endswith(".db"): continue
+        files[rel] = get(rel)
+        if rel.endswith(".py"): compile(files[rel], rel, "exec")  # kaputter Stand: gar nichts ändern
     backup()
     for rel, data in files.items():
         p = os.path.join(BASE, rel)
@@ -38,4 +40,4 @@ def run():
     return True
 
 if __name__ == "__main__":
-    print("Aktualisiert, bitte Wake neu starten." if run() else "Schon aktuell.")
+    print("Aktualisiert, bitte Wake neu starten." if run() else "Nichts zu tun.")

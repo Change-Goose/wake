@@ -4,6 +4,7 @@ import hashlib
 import hmac
 import secrets
 import time
+from collections.abc import Mapping
 
 import bcrypt
 import pyotp
@@ -93,43 +94,67 @@ def totp_verify(secret: str, code: str, last_counter: int = 0):
     return None
 
 
-# ---------- Passkey (WebAuthn) ---------------------------------------------------
-def _wa():
-    import webauthn
-    from webauthn.helpers.structs import (AuthenticatorSelectionCriteria, PublicKeyCredentialDescriptor,
-                                          ResidentKeyRequirement, UserVerificationRequirement)
-    return webauthn, AuthenticatorSelectionCriteria, PublicKeyCredentialDescriptor, ResidentKeyRequirement, UserVerificationRequirement
+# ---------- Passkey (WebAuthn) mit python3-fido2 aus apt -----------------------
+def _server(rp_id, rp_name="Wake", origin=None):
+    import fido2.features
+    from fido2.server import Fido2Server
+    from fido2.webauthn import PublicKeyCredentialRpEntity
+    try:
+        fido2.features.webauthn_json_mapping.enabled = True  # nur fido2 1.x, nur einmal setzbar
+    except (AttributeError, ValueError):
+        pass
+    return Fido2Server(PublicKeyCredentialRpEntity(name=rp_name, id=rp_id), verify_origin=lambda o: o == origin)
+
+
+def _plain(v):
+    """fido2-Objekte in reines JSON (bytes als base64url)"""
+    if isinstance(v, Mapping):
+        return {k: _plain(x) for k, x in v.items() if x is not None}
+    if isinstance(v, (list, tuple)):
+        return [_plain(x) for x in v]
+    return b64u_enc(v) if isinstance(v, bytes) else v
+
+
+def _desc(cred_id):
+    from fido2.webauthn import PublicKeyCredentialDescriptor
+    return PublicKeyCredentialDescriptor(type="public-key", id=cred_id)
 
 
 def pk_register_begin(rp_id, rp_name, user_id, username, existing_ids):
-    import json
-    wa, Sel, Desc, Res, UV = _wa()
-    opts = wa.generate_registration_options(
-        rp_id=rp_id, rp_name=rp_name, user_name=username, user_id=str(user_id).encode(),
-        exclude_credentials=[Desc(id=i) for i in existing_ids],
-        authenticator_selection=Sel(resident_key=Res.PREFERRED, user_verification=UV.PREFERRED))
-    return json.loads(wa.options_to_json(opts)), opts.challenge
+    server = _server(rp_id, rp_name)
+    from fido2.webauthn import PublicKeyCredentialUserEntity
+    user = PublicKeyCredentialUserEntity(name=username, id=str(user_id).encode(), display_name=username)
+    opts, state = server.register_begin(user, [_desc(i) for i in existing_ids],
+                                        resident_key_requirement="preferred", user_verification="preferred")
+    return _plain(opts["publicKey"]), b64u_dec(state["challenge"])
+
+
+def _state(challenge):
+    return {"challenge": b64u_enc(challenge), "user_verification": "preferred"}
 
 
 def pk_register_finish(credential, challenge, rp_id, origin):
-    wa = _wa()[0]
-    v = wa.verify_registration_response(credential=credential, expected_challenge=challenge,
-                                        expected_rp_id=rp_id, expected_origin=origin)
-    return v.credential_id, v.credential_public_key, v.sign_count
+    server = _server(rp_id, origin=origin)
+    from fido2 import cbor
+    data = server.register_complete(_state(challenge), credential)
+    cred = data.credential_data
+    return cred.credential_id, cbor.encode(cred.public_key), data.counter
 
 
 def pk_auth_begin(rp_id, cred_id):
-    import json
-    wa, _, Desc, _, UV = _wa()
-    opts = wa.generate_authentication_options(rp_id=rp_id, allow_credentials=[Desc(id=cred_id)],
-                                              user_verification=UV.PREFERRED)
-    return json.loads(wa.options_to_json(opts)), opts.challenge
+    opts, state = _server(rp_id).authenticate_begin([_desc(cred_id)], user_verification="preferred")
+    return _plain(opts["publicKey"]), b64u_dec(state["challenge"])
 
 
 def pk_auth_finish(credential, challenge, rp_id, origin, public_key, sign_count):
-    wa = _wa()[0]
-    v = wa.verify_authentication_response(credential=credential, expected_challenge=challenge,
-                                          expected_rp_id=rp_id, expected_origin=origin,
-                                          credential_public_key=public_key,
-                                          credential_current_sign_count=sign_count)
-    return v.new_sign_count
+    server = _server(rp_id, origin=origin)
+    from fido2 import cbor
+    from fido2.cose import CoseKey
+    from fido2.webauthn import AttestedCredentialData, AuthenticatorData
+    cred_id = b64u_dec(credential["rawId"])
+    known = AttestedCredentialData.create(bytes(16), cred_id, CoseKey.parse(cbor.decode(public_key)))
+    server.authenticate_complete(_state(challenge), [known], credential)
+    count = AuthenticatorData(b64u_dec(credential["response"]["authenticatorData"])).counter
+    if (count or sign_count) and count <= sign_count:  # Zähler muss steigen (geklonter Schlüssel)
+        raise ValueError("sign_count")
+    return count

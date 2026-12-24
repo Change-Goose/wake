@@ -50,7 +50,6 @@ DEFAULTS = {
     "captcha_dir": "captcha",  # v7: Bilder für das Kuromi-Captcha (K001.png = Kuromi, O001.png = anderes)
     "egg_pages": {},  # v7: {"pfad": "ordner"} – z. B. {"jape": "eggs/jape"} liefert /jape/ aus eggs/jape/index.html
     "registration": True, "alt_server": "",  # v11: false = nur noch anmelden
-    "auto_update": False,
     "matrix": {"homeserver": "", "user": "", "password": "", "encrypt": True},
 }
 
@@ -65,6 +64,9 @@ def load_config():
                 user = json.load(f)
             except json.JSONDecodeError as e:
                 sys.exit(f"{path}: Fehler in Zeile {e.lineno}, Spalte {e.colno} (JSON: true/false klein schreiben)")
+    def strip(d):  # leere Werte (Vorlage von GitHub) gelten als nicht gesetzt
+        return {k: strip(v) if isinstance(v, dict) else v for k, v in d.items() if v != ""}
+    user = strip(user)
     for k, v in user.items():
         if isinstance(v, dict) and isinstance(cfg.get(k), dict):
             cfg[k].update(v)

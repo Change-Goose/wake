@@ -1,5 +1,5 @@
 """Wake v11 – Geburtsdatum, Abrufprotokoll, Registrierung aus, Auto-Update."""
-import datetime as dt, html, json, os, sqlite3, threading, time
+import datetime as dt, html, json, os, sqlite3, sys, threading, time
 import update
 W = {}
 TEXTS = {800: ("Kein Registrieren, nur anmelden", "No sign-up, sign-in only"), 801: ("Geburtsdatum", "Date of birth"),
@@ -17,13 +17,12 @@ def setup():
         for i, (de, en) in TEXTS.items():
             c.execute("INSERT OR IGNORE INTO texts(id,de,en) VALUES(?,?,?)", (i, de, en))
     c.close()
-    if W["CFG"]["auto_update"]:
-        threading.Thread(target=_auto, daemon=True).start()
+    threading.Thread(target=_auto, daemon=True).start()
 
 def _auto():
     while True:
         try:
-            if update.run(): os._exit(3)  # systemd startet neu (Restart=on-failure)
+            if update.run(): os.execv(sys.executable, [sys.executable, os.path.join(W["BASE"], "wake.py")])  # Neustart
         except Exception: W["log"].exception("update")
         time.sleep(86400)
 
