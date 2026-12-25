@@ -58,7 +58,7 @@ sudo wget -O v11.py https://raw.githubusercontent.com/Change-Goose/wake/refs/hea
 sudo wget -O wake.py https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/wake.py
 sudo wget -O configurate.py https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/configurate.py
 sudo wget -O migrate_v8.py https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/migrate_v8.py
-sudo wget -O config.json https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/congig.json
+sudo wget -O config.json https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/config.json
 sudo wget -O gov_config.json https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/gov_config.json
 
 echo "that was now all Python Files"
