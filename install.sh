@@ -33,7 +33,9 @@ echo "This .sh code is written by Human and is longer tha the Epstein Files"
 
 sudo wget -O  https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/version.txt
 
-echo "that was for Updates relevant"
+sudo wget -O  https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/closed.html
+
+echo "that was for Updates and for Private Server relevant"
 
 sudo wget -O  https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/authmethods.py
 sudo wget -O  https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/db.py
