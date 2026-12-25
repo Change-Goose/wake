@@ -130,6 +130,7 @@ cd ..
 
 sudo sudo wget -O /etc/systemd/system/wake.service https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/wake.service
 sudo systemctl daemon-reload
+systemctl enable wake.service
 sudo systemctl restart wake.service
 
 python3 language_seed.py
@@ -144,6 +145,7 @@ python3 encrypt_existing.py
 python3 configurate.py
 
 sudo systemctl daemon-reload
+systemctl enable wake.service
 sudo systemctl restart wake.service
 
 echo "Congratiolations"
