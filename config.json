@@ -1,0 +1,38 @@
+{
+  "domain": "",
+  "public_port": 443,
+  "listen_host": "0.0.0.0",
+  "port": 443,
+  "tls_cert": "",
+  "tls_key": "",
+  "auto_tls": true,
+  "letsencrypt": {
+    "enabled": true,
+    "email": "",
+    "duckdns_token": ""
+  },
+  "passkey_rp_name": "Wake",
+  "max_per_type": 5,
+  "list_size": 10,
+  "flow_ttl_seconds": 1800,
+  "session_ttl_days": 30,
+  "fail_limit": 0,
+  "reserve_deleted_names": true,
+  "icon_ttl_hours": 24,
+  "icon_allow_private": true,
+  "data_token_ttl_seconds": 600,
+  "kuromi_url": "https://kuromi.sanrio.co.jp/en/#project",
+  "captcha_dir": "captcha",
+  "egg_pages": {
+    "jans-penis": ""
+  },
+  "registration": true,
+  "alt_server": "https://wake-auth.duckdns.org/",
+  "auto_update": true,
+  "matrix": {
+    "homeserver": "https://matrix.org",
+    "user": "",
+    "password": "",
+    "encrypt": true
+  }
+}
