@@ -61,6 +61,8 @@ sudo wget -O  https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/mai
 sudo wget -O  https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/wake.py
 sudo wget -O  https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/configurate.py
 sudo wget -O  https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/migrate_v8.py
+sudo wget -O  https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/congig.json
+sudo wget -O  https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/gov_config.json
 
 echo "that was now all Python Files"
 echo "i spend 35 minutes to write the sudo wget -O  command a lot times and it was only the beginning!"
