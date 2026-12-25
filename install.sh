@@ -73,7 +73,7 @@ sudo wget -O account.js https://raw.githubusercontent.com/Change-Goose/wake/refs
 sudo wget -O bell.js https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/bell.js
 sudo wget -O import.js https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/import.js
 sudo wget -O auth.js https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/auth.js
-sudo wget -O flowui.jy https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/flowui.js
+sudo wget -O flowui.js https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/flowui.js
 sudo wget -O v6.css https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/v6.css
 sudo wget -O support.js https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/support.js
 sudo wget -O personal.js https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/personal.js
