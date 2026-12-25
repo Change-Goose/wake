@@ -1,6 +1,5 @@
 """Wake v11 – Geburtsdatum, Abrufprotokoll, Registrierung aus, Auto-Update."""
-import datetime as dt, html, json, os, sqlite3, sys, threading, time
-import update
+import datetime as dt, html, json, os, sqlite3, time
 W = {}
 TEXTS = {800: ("Kein Registrieren, nur anmelden", "No sign-up, sign-in only"), 801: ("Geburtsdatum", "Date of birth"),
          802: ("Über 16", "Over 16"), 803: ("Über 18", "Over 18"), 804: ("Datenabrufe", "Data requests"),
@@ -17,14 +16,6 @@ def setup():
         for i, (de, en) in TEXTS.items():
             c.execute("INSERT OR IGNORE INTO texts(id,de,en) VALUES(?,?,?)", (i, de, en))
     c.close()
-    threading.Thread(target=_auto, daemon=True).start()
-
-def _auto():
-    while True:
-        try:
-            if update.run(): os.execv(sys.executable, [sys.executable, os.path.join(W["BASE"], "wake.py")])  # Neustart
-        except Exception: W["log"].exception("update")
-        time.sleep(86400)
 
 def alt_url(cfg):
     u = str(cfg.get("alt_server") or "")
