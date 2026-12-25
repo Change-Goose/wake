@@ -15,6 +15,7 @@ sudo apt install python3-segno -y
 sudo apt install python3-fido2 -y
 sudo apt install python3-matrix-nio -y
 sudo apt install python3-cryptography -y
+sudo apt install certbot -y
 
 echo "do someone read this?"
 echo "Now we create folders!"
