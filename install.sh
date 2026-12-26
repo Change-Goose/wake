@@ -126,14 +126,27 @@ sudo wget -O m_totp.png https://raw.githubusercontent.com/Change-Goose/wake/refs
 sudo wget -O m_usb.png https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/m_usb.png
 sudo wget -O site.png https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/site.png
 
-echo "official i must sudo wget -O  the changelogs now too!"
-echo "but i do not wanna,for noe,maybe soon!"
+echo "now the changelogs.md"
 
 cd ..
-
-sudo wget -O site.png https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/v11.5.md
-
-echo "that was the Changelog of Version 11.5!I must rewrite the other that you can read it and not only i!"
+cd ./changelogs
+sudo wget -O site.png https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/v1.md
+sudo wget -O site.png https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/v2.md
+sudo wget -O site.png https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/v3.md
+sudo wget -O site.png https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/v4.md
+sudo wget -O site.png https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/v5.md
+sudo wget -O site.png https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/v6.md
+sudo wget -O site.png https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/v7.md
+sudo wget -O site.png https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/v8.md
+sudo wget -O site.png https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/v10_0.md
+sudo wget -O site.png https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/v10_1.md
+sudo wget -O site.png https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/v10_2.md
+sudo wget -O site.png https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/v11.md
+sudo wget -O site.png https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/v11_1.md
+sudo wget -O site.png https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/v11_2.md
+sudo wget -O site.png https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/v11_3.md
+sudo wget -O site.png https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/v11_4.md
+sudo wget -O site.png https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/v11_5.md
 
 sudo wget -O /etc/systemd/system/wake.service https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/wake.service
 sudo systemctl daemon-reload
