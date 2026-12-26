@@ -1696,6 +1696,35 @@ def update_loop():
         time.sleep(86400)
 
 
+# ---------- v11.5: echte Besucher-IP hinter HAProxy (PROXY-Protokoll) ----------
+def _proxy_ip(sock):
+    """Liest die Zeile, die HAProxy mit send-proxy vor TLS schickt. Nur von diesem Rechner angenommen."""
+    if sock.getpeername()[0] not in ("127.0.0.1", "::1", "::ffff:127.0.0.1"):
+        return None  # von außen wäre die Angabe frei fälschbar
+    head = sock.recv(108, socket.MSG_PEEK)
+    if not head.startswith(b"PROXY ") or b"\r\n" not in head:
+        return None
+    parts = sock.recv(head.index(b"\r\n") + 2).decode("ascii", "replace").split()
+    try:
+        return str(ipaddress.ip_address(parts[2]))
+    except (IndexError, ValueError):
+        return None
+
+
+def proxy_ssl_adapter(cert, key):
+    from cheroot.ssl.builtin import BuiltinSSLAdapter
+
+    class Adapter(BuiltinSSLAdapter):
+        def wrap(self, sock):
+            ip = _proxy_ip(sock)
+            conn, env = super().wrap(sock)
+            if ip:
+                env["REMOTE_ADDR"] = ip
+            return conn, env
+
+    return Adapter(cert, key)
+
+
 def main():
     if len(sys.argv) == 3 and sys.argv[1] == "--unban":
         guard.unban(sys.argv[2])
@@ -1711,8 +1740,7 @@ def main():
     from cheroot.wsgi import Server
     server = Server((CFG["listen_host"], int(CFG["port"])), app, numthreads=16)
     if TLS:
-        from cheroot.ssl.builtin import BuiltinSSLAdapter
-        server.ssl_adapter = BuiltinSSLAdapter(CFG["tls_cert"], CFG["tls_key"])
+        server.ssl_adapter = proxy_ssl_adapter(CFG["tls_cert"], CFG["tls_key"])
         autocert.watch(CFG, BASE, server.ssl_adapter)
     else:
         print("WARNUNG: kein TLS konfiguriert (tls_cert/tls_key). Passkeys, Kamera, WebUSB und NFC "
