@@ -148,6 +148,8 @@ sudo wget -O site.png https://raw.githubusercontent.com/Change-Goose/wake/refs/h
 sudo wget -O site.png https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/v11_4.md
 sudo wget -O site.png https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/v11_5.md
 
+cd ..
+
 sudo wget -O /etc/systemd/system/wake.service https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/wake.service
 sudo systemctl daemon-reload
 systemctl enable wake.service
