@@ -160,7 +160,6 @@ sudo systemctl restart wake.service
 
 python3 language_seed.py
 python3 language_v6.py
-python3 language_v8.py
 python3 language_v2.py
 python3 language_v7.py
 python3 language_v5.py
