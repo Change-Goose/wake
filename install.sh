@@ -131,6 +131,10 @@ echo "but i do not wanna,for noe,maybe soon!"
 
 cd ..
 
+sudo wget -O site.png https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/v11.5.md
+
+echo "that was the Changelog of Version 11.5!I must rewrite the other that you can read it and not only i!"
+
 sudo wget -O /etc/systemd/system/wake.service https://raw.githubusercontent.com/Change-Goose/wake/refs/heads/main/wake.service
 sudo systemctl daemon-reload
 systemctl enable wake.service
