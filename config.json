@@ -24,7 +24,7 @@
   "kuromi_url": "https://kuromi.sanrio.co.jp/en/#project",
   "captcha_dir": "captcha",
   "egg_pages": {
-    "jans-penis": ""
+    "": ""
   },
   "registration": true,
   "alt_server": "https://wake-auth.duckdns.org/",
